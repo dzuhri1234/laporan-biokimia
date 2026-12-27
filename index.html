@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Laporan Pegawai Bertugas</title>
+<meta name="description" content="Borang laporan harian pegawai bertugas, Seksyen Biokimia VRI.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#082047">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Oxanium:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--deep:#050b18;--field:#071936;--line:rgba(56,189,248,0.28);--line-strong:rgba(56,189,248,0.65);--ink:#f8fafc;--soft:#94a3b8;--ice:#38bdf8;--cyan:#22d3ee;--ok:#10b981;--alert:#f43f5e;--well:rgba(15,23,42,0.65);--glass:rgba(255,255,255,0.035)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 80% 10%,#0d254c 0%,#050b18 55%,#020612 100%);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,legend,.q,button,.count{font-family:Oxanium,Figtree,sans-serif}
+h1{font-size:clamp(32px,4.2vw,46px);line-height:1.08;font-weight:700;margin:0;text-wrap:balance;background:linear-gradient(135deg,#ffffff 30%,#7dd3fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+p{margin:0}
+.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100vh}
+aside{background:radial-gradient(circle at 20% 25%,rgba(34,211,238,0.14),transparent 52%),linear-gradient(165deg,#082047 0%,#041129 60%,#020817 100%);border-right:1px solid rgba(56,189,248,0.18);position:relative}
+aside::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(125,211,252,0.14) 1px,transparent 1px);background-size:26px 26px;pointer-events:none;mask-image:radial-gradient(circle at 45% 45%,#000 20%,transparent 80%)}
+.stick{position:sticky;top:0;padding:44px clamp(20px,3.8vw,56px);display:grid;gap:22px;max-width:600px;margin-left:auto;z-index:1}
+.org{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cyan);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.org::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+#mol{width:100%;max-width:440px;height:auto;display:block;margin:8px auto 0;overflow:visible}
+#mol .bond{stroke:rgba(56,189,248,0.28);stroke-width:5;stroke-linecap:round;transition:stroke .35s,filter .35s}
+#mol .bond.on{stroke:var(--cyan);filter:drop-shadow(0 0 6px rgba(34,211,238,0.85))}
+#mol a circle{fill:rgba(7,25,54,0.92);stroke:rgba(125,211,252,0.45);stroke-width:3.5;transition:all .3s}
+#mol a:hover circle{stroke:#fff;transform-box:fill-box;transform-origin:center;transform:scale(1.08)}
+#mol a.on circle{fill:#0c4a6e;stroke:var(--cyan);filter:drop-shadow(0 0 12px rgba(34,211,238,0.9))}
+#mol a.bad circle{fill:#4c0519;stroke:var(--alert);filter:drop-shadow(0 0 12px rgba(244,63,94,0.9))}
+#mol text{fill:#e2e8f0;font:600 14px Figtree,sans-serif;text-anchor:middle;letter-spacing:.02em}
+#mol .count{fill:#7dd3fc;font:700 46px Oxanium,sans-serif;filter:drop-shadow(0 0 14px rgba(56,189,248,0.55))}
+#mol a:focus-visible{outline:none}#mol a:focus-visible circle{stroke-width:6;stroke:#fff}
+#aroma{fill:none;stroke:var(--cyan);stroke-width:2.5;stroke-dasharray:8 6;opacity:0;transition:opacity .5s}#aroma.on{opacity:.85;animation:spin 18s linear infinite;transform-origin:182px 192px}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{padding:44px clamp(18px,4vw,64px) 0;max-width:860px;width:100%}
+form{display:grid;gap:28px}
+fieldset,.card-sec{border:1px solid rgba(255,255,255,0.08);background:var(--glass);backdrop-filter:blur(12px);border-radius:16px;padding:22px 24px;margin:0;box-shadow:0 12px 32px rgba(0,0,0,0.28)}
+legend,.q{display:block;padding:0;margin:0 0 14px;font-size:19px;line-height:1.3;font-weight:600;color:#f1f5f9;letter-spacing:.01em}
+fieldset legend{float:left;width:100%}
+fieldset legend+*{clear:both}
+.hint{color:var(--soft);font-size:14px;margin:-8px 0 14px}
+.opts{display:grid;gap:10px}
+#o-pegawai{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;display:flex}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;background:rgba(15,23,42,0.55);border:1px solid var(--line);border-radius:10px;font-weight:500;font-size:14.5px;line-height:1.3;transition:all .2s ease}
+#o-pegawai .opt span::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:rgba(148,163,184,0.4);transition:all .2s}
+.opt input:hover+span{border-color:var(--line-strong);background:rgba(56,189,248,0.08)}
+.opt input:checked+span{background:rgba(16,185,129,0.16);border-color:var(--ok);color:#ecfdf5;font-weight:600;box-shadow:0 0 16px rgba(16,185,129,0.22)}
+#o-pegawai .opt input:checked+span{background:rgba(56,189,248,0.16);border-color:var(--cyan);color:#f0f9ff;box-shadow:0 0 16px rgba(34,211,238,0.25)}
+#o-pegawai .opt input:checked+span::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.opt.bad input:checked+span{background:rgba(244,63,94,0.18);border-color:var(--alert);color:#fff1f2;box-shadow:0 0 16px rgba(244,63,94,0.25)}
+.opt input:focus-visible+span,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,.pick:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:12px 20px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,0.07)}
+.row:first-child{border-top:0;padding-top:4px}
+.row:last-child{padding-bottom:2px}
+.row p{line-height:1.45;color:#e2e8f0;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair span,.trio span{justify-content:center;text-align:center;padding-inline:8px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+input[type=date],input[type=text],select,textarea{width:100%;min-height:48px;background:var(--well);color:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:inherit;transition:all .2s}
+input[type=date]:focus,input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.18)}
+textarea{min-height:100px;resize:vertical;display:block}
+.date{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:8px 16px;align-items:center}
+#hari{color:var(--cyan);font-weight:500}
+.more{margin-top:14px}.more label{display:block;font-weight:600;margin-bottom:8px;color:#e2e8f0}
+.wajib{color:#fb7185;font-weight:700}.nota-wajib{color:var(--soft);font-size:14.5px;margin-bottom:-14px}
+.err{color:#fda4af;font-weight:600;font-size:14px;margin-top:8px}.err:empty{display:none}
+.pick{position:relative;display:grid;place-items:center;min-height:100px;padding:16px;border:1.5px dashed rgba(56,189,248,0.45);background:rgba(15,23,42,0.4);border-radius:12px;text-align:center;transition:all .2s}
+.pick:hover,.pick.over{border-color:var(--cyan);background:rgba(34,211,238,0.08);box-shadow:0 0 20px rgba(34,211,238,0.15)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}#thumbs:empty{display:none}
+#thumbs figure{margin:0;position:relative}#thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+#thumbs button{position:absolute;right:4px;top:4px;min-height:36px;padding:0 10px;font-size:13px;border-radius:8px}
+button{white-space:nowrap;min-height:48px;border:0;border-radius:10px;padding:0 26px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#22d3ee 0%,#0284c7 100%);color:#020617;cursor:pointer;box-shadow:0 0 20px rgba(34,211,238,0.28);transition:all .2s}
+button:hover{filter:brightness(1.12);box-shadow:0 0 26px rgba(34,211,238,0.45);transform:translateY(-1px)}button:disabled{opacity:.6;cursor:wait;transform:none}
+button.alt{background:rgba(255,255,255,0.05);color:#f8fafc;border:1px solid var(--line);box-shadow:none}button.alt:hover{border-color:var(--cyan);background:rgba(34,211,238,0.1)}
+.send{position:sticky;bottom:14px;margin:8px 0 24px;background:rgba(6,16,35,0.82);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.28);border-radius:14px;padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;box-shadow:0 16px 40px rgba(0,0,0,0.45);z-index:10}
+.send p{color:var(--soft);font-size:14.5px;line-height:1.35}
+#note{background:linear-gradient(90deg,#0284c7,#22d3ee);color:#020617;padding:10px 16px;font-weight:600;text-align:center}
+#done{display:grid;gap:22px;padding:28px;border-radius:16px;background:var(--glass);border:1px solid rgba(56,189,248,0.25);backdrop-filter:blur(12px);margin-bottom:48px}#done h2{font-size:32px;line-height:1.1;margin:0;color:var(--cyan)}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,0.08)}
+dt{color:var(--soft)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}dd.bad{color:#fda4af}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+[hidden]{display:none!important}
+@media(max-width:960px){#o-pegawai{grid-template-columns:1fr}}
+@media(max-width:860px){.page{display:block}aside{border-right:0;border-bottom:1px solid rgba(56,189,248,0.18)}.stick{position:static;max-width:none;padding-block:28px 24px;gap:14px}#mol{max-width:300px}main{padding-top:24px;max-width:none}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.date{grid-template-columns:minmax(0,1fr)}fieldset,.card-sec{padding:18px 16px}legend,.q{font-size:18px}.send{bottom:8px;padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p id="note" hidden>Borang ini belum disambung ke Google Sheet. Laporan yang dihantar belum disimpan.</p>
+<div class="page">
+<aside><div class="stick">
+  <p class="org">Seksyen Biokimia VRI</p>
+  <h1>Laporan pegawai bertugas</h1>
+  <svg id="mol" viewBox="0 0 400 350" role="group" aria-label="Bahagian wajib yang sudah diisi"></svg>
+</div></aside>
+<main>
+<form id="f" novalidate>
+  <p class="nota-wajib"><span class="wajib">*</span> Wajib dijawab</p>
+  <fieldset id="s-pegawai"><legend>Nama pegawai yang bertugas<span class="wajib" aria-hidden="true">&nbsp;*</span></legend><div class="opts" id="o-pegawai"></div><p class="err" role="alert"></p></fieldset>
+  <div class="card-sec" id="s-tarikh"><label class="q" for="tarikh">Tarikh laporan<span class="wajib" aria-hidden="true">&nbsp;*</span></label><div class="date"><input type="date" id="tarikh" aria-required="true"><p id="hari"></p></div><p class="err" role="alert"></p></div>
+  <div class="card-sec" id="s-semakan"><h2 class="q">Semakan pegawai bertugas<span class="wajib" aria-hidden="true">&nbsp;*</span></h2><div id="rows"></div>
+    <div class="more" id="s-sebab" hidden><label for="sebab">Nyatakan sebab bagi perkara yang tidak memuaskan<span class="wajib" aria-hidden="true">&nbsp;*</span></label><textarea id="sebab" aria-required="true"></textarea><p class="err" role="alert"></p></div></div>
+  <div class="card-sec"><label class="q" for="vendor">Aktiviti vendor atau pembekal</label><p class="hint">Penyelenggaraan, penghantaran dan lain-lain. Biarkan kosong jika tiada.</p><textarea id="vendor"></textarea></div>
+  <div class="card-sec"><label class="q" for="aktiviti">Aktiviti pejabat</label><p class="hint">Mesyuarat, kursus, taklimat, lawatan rasmi dan lain-lain. Biarkan kosong jika tiada.</p><textarea id="aktiviti"></textarea></div>
+  <fieldset id="s-insiden"><legend>Insiden pelanggaran keselamatan<span class="wajib" aria-hidden="true">&nbsp;*</span></legend><div class="trio" id="o-insiden"></div>
+    <div class="more" id="s-lain" hidden><label for="insidenLain">Nyatakan insiden<span class="wajib" aria-hidden="true">&nbsp;*</span></label><input type="text" id="insidenLain" aria-required="true"><p class="err" role="alert"></p></div><p class="err" role="alert"></p></fieldset>
+  <div class="card-sec" id="s-gambar"><label class="q" for="gambar">Gambar isu atau perkara luar biasa</label><div class="pick"><p>Ambil atau pilih gambar<br><span style="color:var(--soft);font-size:14px">Sehingga 6 keping</span></p><input type="file" id="gambar" accept="image/*" multiple></div><div id="thumbs"></div><p class="err" role="alert"></p></div>
+  <div class="card-sec"><label class="q" for="terakhir">Pegawai terakhir meninggalkan pejabat</label><select id="terakhir"></select></div>
+  <div class="card-sec"><label class="q" for="ulasan">Ulasan</label><textarea id="ulasan"></textarea></div>
+  <div class="send"><p id="left" aria-live="polite"></p><button id="go">Hantar laporan</button></div>
+</form>
+<section id="done" tabindex="-1" hidden><h2></h2><p id="dmsg"></p><dl id="sum"></dl><div class="acts"><button id="copy" type="button">Salin ringkasan</button><button id="new" type="button" class="alt">Isi laporan baharu</button></div></section>
+</main></div>
+<script src="tetapan.js"></script>
+<script src="storan.js"></script>
+<script>
+{
+const PEGAWAI=["MOHAMAD BOHARI BIN JUSOH","MUHAMMAD NOOR DZUHRI BIN SHOHOR","HAZLIANA BINTI HASSAN","KALAAVATHI A/P MANOHARAN","ERWANAS ASMAR BIN ISMAIL"];
+const TERAKHIR=[...PEGAWAI,"MOHAMAD ROSLI BIN ADLAN"];
+const SEMAKAN=[["Dokumen","Penyimpanan dokumen rasmi, rahsia rasmi dan bahan rasmi"],["Kebersihan","Kebersihan pejabat, bilik dan makmal"],["Elektrik","Lampu, suis utama, komputer, mesin fotostat, mesin faks dan peralatan elektrik"],["Pintu","Pintu utama, pintu bilik, pintu makmal dan pintu kecemasan ditutup dengan kemas dan selamat"]];
+const OK="Memuaskan",BAD="Tidak Memuaskan",KEY="laporan-pegawai-bertugas",MAX=6;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const today=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Asia/Kuala_Lumpur"});
+const HARI=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],BULAN=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+const longDate=s=>{const[y,m,d]=s.split("-").map(Number);return y?`${HARI[new Date(y,m-1,d).getDay()]}, ${d} ${BULAN[m-1]} ${y}`:""};
+const blank=()=>({pegawai:"",tarikh:today(),dateSet:false,semakan:["","","",""],sebab:"",vendor:"",aktiviti:"",insiden:"",insidenLain:"",terakhir:"",ulasan:"",gambar:[]});
+const TEXT=["tarikh","sebab","vendor","aktiviti","insidenLain","terakhir","ulasan"];
+let S=blank(),tried=false,sent=null;
+
+const opt=(name,id,v,cls="")=>`<label class="opt ${cls}"><input type="radio" name="${name}" id="${id}" value="${esc(v)}"><span>${esc(v)}</span></label>`;
+$("o-pegawai").innerHTML=PEGAWAI.map((p,i)=>opt("pegawai","pegawai"+i,p)).join("");
+$("rows").innerHTML=SEMAKAN.map(([,t],i)=>`<div class="row" id="s-c${i}" role="radiogroup" aria-required="true" aria-labelledby="t${i}"><p id="t${i}">${t}<span class="wajib" aria-hidden="true">&nbsp;*</span></p><div><div class="pair">${opt("c"+i,`c${i}a`,OK)}${opt("c"+i,`c${i}b`,BAD,"bad")}</div><p class="err" role="alert"></p></div></div>`).join("");
+$("o-insiden").innerHTML=opt("insiden","insiden0","Tiada")+opt("insiden","insiden1","Ada","bad")+opt("insiden","insiden2","Lain-lain","bad");
+$("terakhir").innerHTML=`<option value="">Pilih nama</option>`+TERAKHIR.map(p=>`<option>${esc(p)}</option>`).join("");
+
+const R=92,CX=182,CY=192,at=i=>[CX+R*Math.sin(i*Math.PI/3),CY-R*Math.cos(i*Math.PI/3)];
+const ATOM=[["Nama","s-pegawai",()=>S.pegawai],["Tarikh","s-tarikh",()=>S.tarikh===today()],...SEMAKAN.map(([n],i)=>[n,"s-c"+i,()=>S.semakan[i]]),["Insiden","s-insiden",()=>S.insiden&&(S.insiden!=="Lain-lain"||S.insidenLain.trim())]];
+const P=[...Array(6).keys()].map(at);P.push([at(1)[0]+76,at(1)[1]-44]);
+const BOND=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,6]];
+const LAB=[[0,-28],[30,34],[14,40],[0,42],[-14,40],[-14,-28],[0,-28]];
+$("mol").innerHTML=BOND.map(([a,b],i)=>`<line class="bond" id="b${i}" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join("")+`<circle id="aroma" cx="${CX}" cy="${CY}" r="56"/><text class="count" id="cnt" x="${CX}" y="${CY+16}"></text>`+ATOM.map(([n,h],i)=>`<a href="#${h}" id="a${i}"><circle cx="${P[i][0]}" cy="${P[i][1]}" r="18"/><text x="${P[i][0]+LAB[i][0]}" y="${P[i][1]+LAB[i][1]}">${n}</text></a>`).join("");
+ATOM.forEach(([,h],i)=>$("a"+i).addEventListener("click",e=>{e.preventDefault();goTo(h)}));
+function goTo(id){const el=$(id);el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});el.querySelector("input:checked,input,textarea,select")?.focus({preventScroll:true})}
+
+const anyBad=()=>S.semakan.includes(BAD);
+function errors(){const e={};
+  if(!S.pegawai)e["s-pegawai"]="Pilih nama pegawai yang bertugas.";
+  if(S.tarikh!==today())e["s-tarikh"]=`Hanya tarikh hari ini diterima: ${longDate(today())}.`;
+  S.semakan.forEach((v,i)=>{if(!v)e["s-c"+i]="Pilih satu jawapan."});
+  if(anyBad()&&!S.sebab.trim())e["s-sebab"]="Tulis sebab sebelum menghantar.";
+  if(!S.insiden)e["s-insiden"]="Pilih satu jawapan.";
+  else if(S.insiden==="Lain-lain"&&!S.insidenLain.trim())e["s-lain"]="Nyatakan insiden sebelum menghantar.";
+  return e}
+const errBox=id=>[...$(id).querySelectorAll(".err")].pop();
+
+function paint(){
+  const on=ATOM.map(a=>!!a[2]()),bad=i=>i>1&&i<6?S.semakan[i-2]===BAD:i===6&&on[6]&&S.insiden!=="Tiada";
+  on.forEach((v,i)=>{$("a"+i).setAttribute("class",v?bad(i)?"on bad":"on":"");$("a"+i).setAttribute("aria-label",`${ATOM[i][0]}: ${v?"sudah diisi":"belum diisi"}`)});
+  BOND.forEach(([a,b],i)=>$("b"+i).setAttribute("class",on[a]&&on[b]?"bond on":"bond"));
+  const n=on.filter(Boolean).length;$("cnt").textContent=n+"/7";$("aroma").setAttribute("class",n===7?"on":"");
+  $("s-sebab").hidden=!anyBad();$("s-lain").hidden=S.insiden!=="Lain-lain";$("hari").textContent=longDate(S.tarikh);
+  const e=errors(),k=Object.keys(e).length;
+  $("left").textContent=k?`${k} bahagian wajib belum diisi`:"Sedia untuk dihantar";
+  $("tarikh").min=$("tarikh").max=today();
+  for(const id of["s-pegawai","s-tarikh","s-c0","s-c1","s-c2","s-c3","s-sebab","s-insiden","s-lain"])errBox(id).textContent=(tried||id==="s-tarikh")&&e[id]||"";
+}
+function fill(){
+  document.querySelectorAll("#f input[type=radio]").forEach(r=>{const v=r.name==="pegawai"?S.pegawai:r.name==="insiden"?S.insiden:S.semakan[+r.name[1]];r.checked=r.value===v});
+  TEXT.forEach(k=>$(k).value=S[k]);thumbs();paint()}
+function save(){try{const{gambar,...d}=S;localStorage.setItem(KEY,JSON.stringify({at:today(),d}))}catch{}}
+function thumbs(){$("thumbs").innerHTML=S.gambar.map((g,i)=>`<figure><img src="${esc(g.data)}" alt="Gambar ${i+1}"><button type="button" data-i="${i}" aria-label="Buang gambar ${i+1}">Buang</button></figure>`).join("")}
+
+$("f").addEventListener("input",e=>{const t=e.target;if(t.type==="file")return;
+  if(t.name==="pegawai")S.pegawai=t.value;else if(t.name==="insiden")S.insiden=t.value;else if(/^c\d$/.test(t.name))S.semakan[+t.name[1]]=t.value;else if(TEXT.includes(t.id)){S[t.id]=t.value;if(t.id==="tarikh")S.dateSet=true}
+  save();paint()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!S.dateSet&&!sent){S.tarikh=today();$("tarikh").value=S.tarikh;paint()}});
+
+async function shrink(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return{nama:file.name.replace(/\.\w+$/,"")+".jpg",data:c.toDataURL("image/jpeg",.8)}}finally{URL.revokeObjectURL(url)}}
+$("gambar").addEventListener("change",async e=>{const files=[...e.target.files];e.target.value="";let msg="";
+  for(const f of files){if(S.gambar.length>=MAX){msg=`Hanya ${MAX} gambar boleh dilampirkan.`;break}
+    try{const g=await shrink(f);if(S.gambar.length<MAX)S.gambar.push(g)}catch{msg=`${f.name} tidak dapat dibuka. Cuba gambar JPG atau PNG.`}}
+  errBox("s-gambar").textContent=msg;thumbs()});
+const pick=document.querySelector(".pick");["dragenter","dragover"].forEach(n=>pick.addEventListener(n,()=>pick.classList.add("over")));["dragleave","drop"].forEach(n=>pick.addEventListener(n,()=>pick.classList.remove("over")));
+$("thumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.gambar.splice(+b.dataset.i,1);errBox("s-gambar").textContent="";thumbs()}});
+
+const report=()=>({pegawai:S.pegawai,tarikh:S.tarikh,semakan:SEMAKAN.map(([,t],i)=>({perkara:t,status:S.semakan[i]})),sebab:anyBad()?S.sebab.trim():"",vendor:S.vendor.trim(),aktiviti:S.aktiviti.trim(),insiden:S.insiden,insidenLain:S.insiden==="Lain-lain"?S.insidenLain.trim():"",terakhir:S.terakhir,ulasan:S.ulasan.trim(),gambar:S.gambar});
+const lines=r=>[["Pegawai bertugas",r.pegawai],["Tarikh",longDate(r.tarikh)],...r.semakan.map((x,i)=>[SEMAKAN[i][0],x.status,x.status===BAD]),...(r.sebab?[["Sebab",r.sebab]]:[]),["Vendor atau pembekal",r.vendor||"Tiada"],["Aktiviti pejabat",r.aktiviti||"Tiada"],["Insiden keselamatan",r.insidenLain||r.insiden,r.insiden!=="Tiada"],["Gambar",r.gambar.length?r.gambar.length+" keping":"Tiada"],["Pegawai terakhir keluar",r.terakhir||"Tidak dinyatakan"],["Ulasan",r.ulasan||"Tiada"]];
+function showDone(){$("f").hidden=true;$("done").hidden=false;const demo=STORAN.pratonton;
+  $("done").querySelector("h2").textContent=demo?"Laporan lengkap":"Laporan dihantar";
+  $("dmsg").textContent=demo?"Ini pratonton, jadi laporan ini belum disimpan.":sent.rujukan?`Nombor rujukan ${sent.rujukan}`:"Laporan sudah disimpan.";
+  $("sum").innerHTML=lines(sent.r).map(([a,b,c])=>`<div><dt>${esc(a)}</dt><dd${c?' class="bad"':""}>${esc(b)}</dd></div>`).join("")}
+$("f").addEventListener("submit",async e=>{e.preventDefault();tried=true;paint();const first=Object.keys(errors())[0];if(first){goTo(first);return}
+  const b=$("go"),r=report();b.disabled=true;b.textContent="Menghantar";$("f").inert=true;
+  try{const x=await STORAN.hantar(r);sent={r,rujukan:x&&x.rujukan};try{localStorage.removeItem(KEY)}catch{}showDone();$("done").focus({preventScroll:true});$("done").scrollIntoView()}
+  catch(x){$("left").textContent=/tarikh hari ini/.test(x&&x.message)?"Laporan ditolak kerana tarikhnya bukan hari ini. Semak tarikh pada peranti dan cuba lagi.":"Laporan tidak dapat dihantar. Jawapan masih ada di sini. Semak internet dan cuba lagi."}
+  finally{b.disabled=false;b.textContent="Hantar laporan";$("f").inert=false}});
+$("copy").addEventListener("click",async()=>{const b=$("copy"),t="*Laporan pegawai bertugas*\n"+lines(sent.r).map(([a,b])=>`${a}: ${b}`).join("\n");try{await navigator.clipboard.writeText(t);b.textContent="Ringkasan disalin"}catch{b.textContent="Tidak dapat disalin"}setTimeout(()=>b.textContent="Salin ringkasan",2500)});
+$("new").addEventListener("click",()=>{S=blank();sent=null;tried=false;$("done").hidden=true;$("f").hidden=false;fill();scrollTo(0,0)});
+
+function start(){$("note").hidden=!STORAN.pratonton;
+  try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.at===today())S={...blank(),...x.d,gambar:[]}}catch{}
+  if(!PEGAWAI.includes(S.pegawai))S.pegawai="";if(!TERAKHIR.includes(S.terakhir))S.terakhir="";
+  if(!S.dateSet)S.tarikh=today();fill()}
+start();
+}
+</script>
+</body>
+</html>
