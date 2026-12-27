@@ -199,7 +199,6 @@ $("f").addEventListener("submit",async e=>{e.preventDefault();tried=true;paint()
   catch(x){$("left").textContent=/tarikh hari ini/.test(x&&x.message)?"Laporan ditolak kerana tarikhnya bukan hari ini. Semak tarikh pada peranti dan cuba lagi.":STORAN.pratonton?"Laporan tidak dihantar kerana borang belum disambung. Muat semula halaman dan cuba lagi.":"Laporan tidak dapat dihantar. Jawapan masih ada di sini. Semak internet dan cuba lagi."}
   finally{b.disabled=false;b.textContent="Hantar laporan";$("f").inert=false}});
 $("copy").addEventListener("click",async()=>{const b=$("copy"),t="*Laporan pegawai bertugas*\n"+lines(sent.r).map(([a,b])=>`${a}: ${b}`).join("\n");try{await navigator.clipboard.writeText(t);b.textContent="Ringkasan disalin"}catch{b.textContent="Tidak dapat disalin"}setTimeout(()=>b.textContent="Salin ringkasan",2500)});
-$("new").addEventListener("click",()=>{S=blank();sent=null;tried=false;$("done").hidden=true;$("f").hidden=false;fill();scrollTo(0,0)});
 
 function start(){$("note").hidden=!STORAN.pratonton;
   try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.at===today())S={...blank(),...x.d,gambar:[]}}catch{}
