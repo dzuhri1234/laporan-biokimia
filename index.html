@@ -90,7 +90,7 @@ dt{color:var(--soft)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;fon
 </style>
 </head>
 <body>
-<p id="note" hidden>Borang ini belum disambung ke Google Sheet. Laporan yang dihantar belum disimpan.</p>
+<p id="note" hidden>Borang ini belum disambung ke Google Sheet, jadi laporan tidak boleh dihantar. Muat semula halaman.</p>
 <div class="page">
 <aside><div class="stick">
   <p class="org">Seksyen Biokimia VRI</p>
@@ -115,8 +115,8 @@ dt{color:var(--soft)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;fon
 </form>
 <section id="done" tabindex="-1" hidden><h2></h2><p id="dmsg"></p><dl id="sum"></dl><div class="acts"><button id="copy" type="button">Salin ringkasan</button><button id="new" type="button" class="alt">Isi laporan baharu</button></div></section>
 </main></div>
-<script src="tetapan.js"></script>
-<script src="storan.js"></script>
+<script src="tetapan.js?v=2"></script>
+<script src="storan.js?v=2"></script>
 <script>
 {
 const PEGAWAI=["MOHAMAD BOHARI BIN JUSOH","MUHAMMAD NOOR DZUHRI BIN SHOHOR","HAZLIANA BINTI HASSAN","KALAAVATHI A/P MANOHARAN","ERWANAS ASMAR BIN ISMAIL"];
@@ -196,7 +196,7 @@ function showDone(){$("f").hidden=true;$("done").hidden=false;const demo=STORAN.
 $("f").addEventListener("submit",async e=>{e.preventDefault();tried=true;paint();const first=Object.keys(errors())[0];if(first){goTo(first);return}
   const b=$("go"),r=report();b.disabled=true;b.textContent="Menghantar";$("f").inert=true;
   try{const x=await STORAN.hantar(r);sent={r,rujukan:x&&x.rujukan};try{localStorage.removeItem(KEY)}catch{}showDone();$("done").focus({preventScroll:true});$("done").scrollIntoView()}
-  catch(x){$("left").textContent=/tarikh hari ini/.test(x&&x.message)?"Laporan ditolak kerana tarikhnya bukan hari ini. Semak tarikh pada peranti dan cuba lagi.":"Laporan tidak dapat dihantar. Jawapan masih ada di sini. Semak internet dan cuba lagi."}
+  catch(x){$("left").textContent=/tarikh hari ini/.test(x&&x.message)?"Laporan ditolak kerana tarikhnya bukan hari ini. Semak tarikh pada peranti dan cuba lagi.":STORAN.pratonton?"Laporan tidak dihantar kerana borang belum disambung. Muat semula halaman dan cuba lagi.":"Laporan tidak dapat dihantar. Jawapan masih ada di sini. Semak internet dan cuba lagi."}
   finally{b.disabled=false;b.textContent="Hantar laporan";$("f").inert=false}});
 $("copy").addEventListener("click",async()=>{const b=$("copy"),t="*Laporan pegawai bertugas*\n"+lines(sent.r).map(([a,b])=>`${a}: ${b}`).join("\n");try{await navigator.clipboard.writeText(t);b.textContent="Ringkasan disalin"}catch{b.textContent="Tidak dapat disalin"}setTimeout(()=>b.textContent="Salin ringkasan",2500)});
 $("new").addEventListener("click",()=>{S=blank();sent=null;tried=false;$("done").hidden=true;$("f").hidden=false;fill();scrollTo(0,0)});

@@ -4,7 +4,7 @@
   window.STORAN = {
     pratonton: !URL_SKRIP,
     async hantar(laporan) {
-      if (!URL_SKRIP) return { rujukan: null };
+      if (!URL_SKRIP) throw new Error("Borang belum disambung.");
       // ID sama digunakan semula jika laporan yang sama dicuba lagi, supaya tiada rekod berganda.
       const s = JSON.stringify(laporan);
       if (s !== isi) { isi = s; id = Date.now().toString(36) + Math.random().toString(36).slice(2); }
