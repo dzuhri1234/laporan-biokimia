@@ -59,6 +59,9 @@ fieldset legend+*{clear:both}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair span,.trio span{justify-content:center;text-align:center;padding-inline:8px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 input[type=date],input[type=text],select,textarea{width:100%;min-height:48px;background:var(--well);color:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:inherit;transition:all .2s}
+/* iPhone: tanpa ini, kotak tarikh abaikan box-sizing dan terkeluar dari kad. */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;text-align:left}
+input[type=date]::-webkit-date-and-time-value{margin:0;text-align:left;min-height:1.5em}
 input[type=date]:focus,input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.18)}
 textarea{min-height:100px;resize:vertical;display:block}
 .date{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:8px 16px;align-items:center}
