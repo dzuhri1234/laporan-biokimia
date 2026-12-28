@@ -34,7 +34,12 @@ fieldset,.card-sec,.stick,.send,#done{border:1px solid var(--tepi);border-radius
 #mol text{fill:#fff;font:600 15px Figtree,sans-serif;text-anchor:middle;paint-order:stroke;stroke:rgba(4,20,42,.55);stroke-width:3px;stroke-linejoin:round}
 #mol .count{font:700 46px Oxanium,sans-serif}
 #mol a:focus-visible{outline:none}#mol a:focus-visible circle{stroke:#fff!important;stroke-width:4}
-#aroma{fill:none;stroke:var(--cyan);stroke-width:2.5;opacity:0}#aroma.on{opacity:.9}
+#aroma{fill:none;stroke:var(--cyan);stroke-width:4;stroke-dasharray:18 11.3;opacity:0}#aroma.on{opacity:1;filter:drop-shadow(0 0 8px var(--cyan));animation:pusing 7s linear infinite;transform-origin:182px 192px}
+@keyframes pusing{to{transform:rotate(360deg)}}
+/* Cahaya berdenyut pada gelang apabila lengkap. Pusat 182,192 dalam ruang 400x350. */
+.tiub::before{content:"";position:absolute;left:45.5%;top:54.86%;width:29%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;opacity:0;box-shadow:0 0 22px 5px rgba(34,211,238,.85),inset 0 0 22px 5px rgba(34,211,238,.75)}
+.tiub.siap::before{opacity:.8;animation:sinar 2.4s ease-in-out infinite alternate}
+@keyframes sinar{from{opacity:.4}to{opacity:1}}
 
 main{padding:28px clamp(18px,3vw,40px) 0 clamp(18px,2vw,28px);width:100%}
 form{display:grid;gap:22px}
@@ -94,4 +99,4 @@ dt{color:var(--soft)}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;fon
 /* Pelayar tanpa kabur, atau pengguna yang minta kurang lutsinar: kad pekat supaya teks jelas. */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--kaca:rgba(8,34,64,.93)}.send{--kaca:rgba(8,34,64,.97)}}
 @media(prefers-reduced-transparency:reduce){:root{--kaca:#0b2f55;--kabur:none}.send{--kaca:#0b2f55}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

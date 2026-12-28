@@ -38,24 +38,33 @@ const batang = ikatan.map(([a, b]) => {
   m.scale.y = arah.length() - 34; m.position.copy(p).add(q).multiplyScalar(0.5);
   m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), arah.normalize()); g.add(m); return m;
 });
-const gelang = new T.Mesh(new T.TorusGeometry(58, 3.2, 14, 72), M.rodIsi); gelang.visible = false; g.add(gelang);
+// Gelang putus-putus yang berpusing dan bersinar apabila semua soalan wajib diisi.
+const gelang = new T.Group(); gelang.visible = false; g.add(gelang);
+const RUAS = 12, lengkok = Math.PI * 2 / RUAS * 0.6, terang = new T.MeshBasicMaterial({ color: 0x8cf2ff, toneMapped: false });
+const teras = new T.TorusGeometry(58, 3, 10, 12, lengkok);
+for (let i = 0; i < RUAS; i++) { const m = new T.Mesh(teras, terang); m.rotation.z = i * Math.PI * 2 / RUAS; gelang.add(m); }
 
-let tenaga = diam ? 0 : 1, nampak = true, jalan = 0, lalu = 0, masa = 0, lama = null;
+let tenaga = diam ? 0 : 1, nampak = true, jalan = 0, lalu = 0, masa = 0, pusing = 0, masaSiap = 0, lama = null;
 const denyut = atom.map(() => 0), t = new T.Vector3();
 
 function lukis() {
   g.rotation.set(Math.sin(masa * 1.1) * 0.22 * tenaga, Math.sin(masa * 1.5) * 0.6 * tenaga, 0);
   atom.forEach((m, i) => m.scale.setScalar(1 + 0.32 * Math.sin(Math.PI * denyut[i])));
+  gelang.rotation.z = -pusing;
+  const n = gelang.visible ? 0.5 - 0.5 * Math.cos(masaSiap * 2.6) : 0;
+  M.isi.emissiveIntensity = 0.9 + 0.4 * n; M.buruk.emissiveIntensity = 0.8 + 0.4 * n;
   r.render(s, kam);
   // Label SVG mengikut kedudukan atom.
   atom.forEach((m, i) => { m.getWorldPosition(t); svg.querySelector("#a" + i).setAttribute("transform", `translate(${(t.x + L / 2 - titik[i][0]).toFixed(1)} ${(B / 2 - t.y - titik[i][1]).toFixed(1)})`); });
 }
-// Bergerak hanya selepas halaman dibuka atau jawapan diisi, kemudian berhenti untuk jimat bateri.
+// Molekul bergerak selepas halaman dibuka atau jawapan diisi, kemudian berhenti untuk jimat bateri.
+// Gelang terus berpusing selagi semua soalan wajib lengkap dan molekul kelihatan di skrin.
 function gelung(kini) {
   const d = Math.min((kini - lalu) / 1000, 0.05); lalu = kini; masa += d;
   tenaga *= Math.exp(-d * 0.55); denyut.forEach((x, i) => denyut[i] = Math.max(0, x - d * 1.8));
   const habis = tenaga < 0.012 && !denyut.some(Boolean); if (habis) tenaga = 0;
-  lukis(); jalan = !habis && nampak && !document.hidden ? requestAnimationFrame(gelung) : 0;
+  if (gelang.visible) { pusing += d * 0.9; masaSiap += d; }
+  lukis(); jalan = (!habis || gelang.visible) && nampak && !document.hidden ? requestAnimationFrame(gelung) : 0;
 }
 function mula() { if (diam) return lukis(); if (!jalan && nampak && !document.hidden) { lalu = performance.now(); jalan = requestAnimationFrame(gelung); } }
 
@@ -63,7 +72,7 @@ function kemas({ on, buruk }) {
   let ubah = false;
   atom.forEach((m, i) => { const baru = buruk[i] ? M.buruk : on[i] ? M.isi : M.kosong; if (m.material !== baru) { m.material = baru; if (lama && !diam) denyut[i] = 1; ubah = true; } });
   batang.forEach((m, i) => { const [a, b] = ikatan[i]; m.material = on[a] && on[b] ? M.rodIsi : M.rod; });
-  gelang.visible = on.every(Boolean);
+  const siap = on.every(Boolean); if (siap !== gelang.visible) { gelang.visible = siap; bekas.classList.toggle("siap", siap); masaSiap = 0; ubah = true; }
   if (ubah && lama && !diam) tenaga = Math.max(tenaga, 0.45);
   lama = on; if (ubah) mula();
 }
